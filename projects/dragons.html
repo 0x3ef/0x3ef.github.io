@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Book of Dragons — X3r0</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header>
+    <h1>X3r0</h1>
+    <nav class="navbar" aria-label="Main navigation">
+      <a href="../index.html">Home</a>
+      <span aria-hidden="true">|</span>
+      <a href="../about/index.html">About</a>
+      <span aria-hidden="true">|</span>
+      <a href="../blog/index.html">Blog</a>
+      <span aria-hidden="true">|</span>
+      <a href="../writeups/index.html">Writeups</a>
+      <span aria-hidden="true">|</span>
+      <a href="index.html">Projects</a>
+    </nav>
+  </header>
+  <main id="main" class="projects-page" tabindex="-1">
+    <p class="project-back"><a href="index.html">← All projects</a></p>
+    <article class="project-story" id="dragons">
+      <h2>Book of Dragons</h2>
+      <p>I wanted to build an encyclopedia where browsing a species naturally leads to its abilities, habitats, and related entries. The fan project uses a public catalog and an administration area backed by the same API.</p>
+      <dl class="project-summary">
+        <div><dt>Contribution or focus</dt><dd>Public catalog, admin tooling, and structured data import</dd></div>
+        <div><dt>Technologies</dt><dd>React, TypeScript, FastAPI, PostgreSQL, MongoDB, Redis</dd></div>
+        <div><dt>Evidence</dt><dd>Versioned API, database migrations, and a reproducible import workflow</dd></div>
+      </dl>
+      <p class="project-links"><a href="https://github.com/0x3ef/httyd-book-of-dragons">Explore the Book of Dragons repository</a></p>
+      <h3>From species pages to a data model</h3>
+      <p>The React and TypeScript frontend requests catalog data from a versioned FastAPI API. The administration area can manage species, classes, abilities, locations, and images. In PostgreSQL, SQLModel represents catalog relationships and Alembic migrations track changes to the schema.</p>
+      <p>MongoDB stores user accounts, while Redis tracks revoked tokens. A Python import tool parses wiki pages into structured entries so a new catalog can be populated without entering every species by hand.</p>
+      <h3>What to look for in the repository</h3>
+      <p>The API exposes interactive OpenAPI documentation. You can follow a species from the public UI to the API routes and database models, or inspect how the importer transforms its inputs. A fresh local database starts empty, so the import step is what connects the data pipeline to the browsing experience.</p>
+    </article>
+  </main>
+  <footer>
+    <div class="web-buttons">
+    <img src="https://cyber.dabamos.de/88x31/soapcores%20banner.gif" alt="Soapcores" width="88" height="31">
+    <a href="https://kernel.org/"><img src="https://cyber.dabamos.de/88x31/linux_powered.gif" alt="Linux powered" width="88" height="31"></a>
+    <a href="https://neovim.io/"><img src="https://cyber.dabamos.de/88x31/neovim.gif" alt="Neovim" width="88" height="31"></a>
+    <a href="https://landchad.net/"><img src="https://landchad.net/pix/landchad.gif" alt="LandChad.net" width="88" height="31"></a>
+    <a href="https://archlinux.org/"><img src="../assets/gif/arch.png" alt="Arch Linux" width="88" height="31"></a>
+    <a href="https://www.gentoo.org/"><img src="../assets/gif/gentoo.png" alt="Gentoo Linux" width="88" height="31"></a>
+    <a href="https://www.freebsd.org/"><img src="../assets/gif/freebsd.gif" alt="FreeBSD" width="88" height="31"></a>
+    <a href="https://www.gnu.org/"><img src="https://cyber.dabamos.de/88x31/gnu-linux.gif" alt="GNU/Linux" width="88" height="31"></a>
+    <img src="https://cyber.dabamos.de/88x31/mafumafu.gif" alt="Mafumafu" width="88" height="31">
+    </div>
+  </footer>
+</body>
+</html>

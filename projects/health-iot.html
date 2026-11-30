@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Health IoT MQTT — X3r0</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header>
+    <h1>X3r0</h1>
+    <nav class="navbar" aria-label="Main navigation">
+      <a href="../index.html">Home</a>
+      <span aria-hidden="true">|</span>
+      <a href="../about/index.html">About</a>
+      <span aria-hidden="true">|</span>
+      <a href="../blog/index.html">Blog</a>
+      <span aria-hidden="true">|</span>
+      <a href="../writeups/index.html">Writeups</a>
+      <span aria-hidden="true">|</span>
+      <a href="index.html">Projects</a>
+    </nav>
+  </header>
+  <main id="main" class="projects-page" tabindex="-1">
+    <p class="project-back"><a href="index.html">← All projects</a></p>
+    <article class="project-story" id="health-iot">
+      <h2>Health IoT MQTT</h2>
+      <p>I used three simulated vital-sign sensors to test whether devices with different protocols could share the same ingestion and persistence pipeline.</p>
+      <dl class="project-summary">
+        <div><dt>Contribution or focus</dt><dd>Multi-protocol ingestion and database persistence for synthetic vital signs</dd></div>
+        <div><dt>Technologies</dt><dd>Python, REST, WebSocket, gRPC, MQTT, PostgreSQL</dd></div>
+        <div><dt>Evidence</dt><dd>Documented end-to-end check queries recent readings from all three simulators</dd></div>
+      </dl>
+      <p class="project-links"><a href="https://github.com/0x3ef/Health-IoT-MQTT">Open the health IoT lab and smoke check</a></p>
+      <h3>A common message after the gateway</h3>
+      <p>A Python gateway accepts REST, WebSocket, and gRPC readings. It normalizes the payload and publishes it to Mosquitto under a topic that carries site, floor, room, and sensor identity. The downstream subscriber consumes the common message format and inserts the reading into PostgreSQL.</p>
+      <p>The schema links readings to registered sensors and models the patient and location records used by the simulation. Keeping that relationship in the database gives the demo a concrete validation rule at the point of persistence.</p>
+      <h3>A check from the database end</h3>
+      <p>The Compose demo starts all three simulators. Its documented smoke check queries the most recent minute of readings and groups them by sensor ID. Seeing a positive count for each ID checks that all three transport paths reached the database. This project uses generated vital-sign data.</p>
+    </article>
+  </main>
+  <footer>
+    <div class="web-buttons">
+    <img src="https://cyber.dabamos.de/88x31/soapcores%20banner.gif" alt="Soapcores" width="88" height="31">
+    <a href="https://kernel.org/"><img src="https://cyber.dabamos.de/88x31/linux_powered.gif" alt="Linux powered" width="88" height="31"></a>
+    <a href="https://neovim.io/"><img src="https://cyber.dabamos.de/88x31/neovim.gif" alt="Neovim" width="88" height="31"></a>
+    <a href="https://landchad.net/"><img src="https://landchad.net/pix/landchad.gif" alt="LandChad.net" width="88" height="31"></a>
+    <a href="https://archlinux.org/"><img src="../assets/gif/arch.png" alt="Arch Linux" width="88" height="31"></a>
+    <a href="https://www.gentoo.org/"><img src="../assets/gif/gentoo.png" alt="Gentoo Linux" width="88" height="31"></a>
+    <a href="https://www.freebsd.org/"><img src="../assets/gif/freebsd.gif" alt="FreeBSD" width="88" height="31"></a>
+    <a href="https://www.gnu.org/"><img src="https://cyber.dabamos.de/88x31/gnu-linux.gif" alt="GNU/Linux" width="88" height="31"></a>
+    <img src="https://cyber.dabamos.de/88x31/mafumafu.gif" alt="Mafumafu" width="88" height="31">
+    </div>
+  </footer>
+</body>
+</html>

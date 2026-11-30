@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Turbofan Afterburner Simulator — X3r0</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header>
+    <h1>X3r0</h1>
+    <nav class="navbar" aria-label="Main navigation">
+      <a href="../index.html">Home</a>
+      <span aria-hidden="true">|</span>
+      <a href="../about/index.html">About</a>
+      <span aria-hidden="true">|</span>
+      <a href="../blog/index.html">Blog</a>
+      <span aria-hidden="true">|</span>
+      <a href="../writeups/index.html">Writeups</a>
+      <span aria-hidden="true">|</span>
+      <a href="index.html">Projects</a>
+    </nav>
+  </header>
+  <main id="main" class="projects-page" tabindex="-1">
+    <p class="project-back"><a href="index.html">← All projects</a></p>
+    <article class="project-story" id="turbofan">
+      <h2>Turbofan Afterburner Simulator</h2>
+      <p>I wanted to follow the changing pressure and temperature through a twin-spool turbofan and see what changes when the afterburner comes on. I built a C++20 simulator that exposes the state at each station.</p>
+      <dl class="project-summary">
+        <div><dt>Contribution or focus</dt><dd>Steady-state and transient modeling of a twin-spool turbofan</dd></div>
+        <div><dt>Technologies</dt><dd>C++20, CMake, nonlinear numerical solving</dd></div>
+        <div><dt>Evidence</dt><dd>13 documented tests and comparison with selected NASA reference conditions</dd></div>
+      </dl>
+      <p class="project-links"><a href="https://github.com/0x3ef/afterburning-turbofan-cycle-sim">Open the simulator, tests, and analysis notebook</a></p>
+      <h3>Matching the whole engine</h3>
+      <p>A nonlinear solver matches component flows, mixer pressure, nozzle capacity, and the power balance on both shafts. I used that model for steady dry and afterburning cases, then added rotor dynamics, actuator lag, and a sampled controller for transient runs.</p>
+      <p>The outputs include station-by-station states as well as temperature–entropy and pressure–volume diagrams. A CMake build and command-line interface make it possible to generate the cases independently of the notebook.</p>
+      <h3>Comparing the model with published data</h3>
+      <p>The analysis compares selected F100-PW-100 flight conditions with NASA reference data. The notebook describes the differences between the synthetic component maps and the reference conditions. The repository documents 13 automated tests covering component behavior, cycle matching, the transient model, and the comparison case.</p>
+    </article>
+  </main>
+  <footer>
+    <div class="web-buttons">
+    <img src="https://cyber.dabamos.de/88x31/soapcores%20banner.gif" alt="Soapcores" width="88" height="31">
+    <a href="https://kernel.org/"><img src="https://cyber.dabamos.de/88x31/linux_powered.gif" alt="Linux powered" width="88" height="31"></a>
+    <a href="https://neovim.io/"><img src="https://cyber.dabamos.de/88x31/neovim.gif" alt="Neovim" width="88" height="31"></a>
+    <a href="https://landchad.net/"><img src="https://landchad.net/pix/landchad.gif" alt="LandChad.net" width="88" height="31"></a>
+    <a href="https://archlinux.org/"><img src="../assets/gif/arch.png" alt="Arch Linux" width="88" height="31"></a>
+    <a href="https://www.gentoo.org/"><img src="../assets/gif/gentoo.png" alt="Gentoo Linux" width="88" height="31"></a>
+    <a href="https://www.freebsd.org/"><img src="../assets/gif/freebsd.gif" alt="FreeBSD" width="88" height="31"></a>
+    <a href="https://www.gnu.org/"><img src="https://cyber.dabamos.de/88x31/gnu-linux.gif" alt="GNU/Linux" width="88" height="31"></a>
+    <img src="https://cyber.dabamos.de/88x31/mafumafu.gif" alt="Mafumafu" width="88" height="31">
+    </div>
+  </footer>
+</body>
+</html>

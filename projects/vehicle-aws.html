@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Vehicle Telemetry on AWS — X3r0</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header>
+    <h1>X3r0</h1>
+    <nav class="navbar" aria-label="Main navigation">
+      <a href="../index.html">Home</a>
+      <span aria-hidden="true">|</span>
+      <a href="../about/index.html">About</a>
+      <span aria-hidden="true">|</span>
+      <a href="../blog/index.html">Blog</a>
+      <span aria-hidden="true">|</span>
+      <a href="../writeups/index.html">Writeups</a>
+      <span aria-hidden="true">|</span>
+      <a href="index.html">Projects</a>
+    </nav>
+  </header>
+  <main id="main" class="projects-page" tabindex="-1">
+    <p class="project-back"><a href="index.html">← All projects</a></p>
+    <article class="project-story" id="vehicle-aws">
+      <h2>Vehicle Telemetry on AWS</h2>
+      <p>A fuel reading is a small payload. Getting it reliably from a simulator to a queryable history means agreeing on interfaces between several components. I helped coordinate and integrate those interfaces in this team prototype.</p>
+      <dl class="project-summary">
+        <div><dt>Contribution or focus</dt><dd>Team project · coordination and integration across telemetry and HTTP interfaces</dd></div>
+        <div><dt>Technologies</dt><dd>AWS IoT Core, Amazon EC2, AWS Chalice, Lambda, PostgreSQL</dd></div>
+        <div><dt>Evidence</dt><dd>AWS architecture and a Docker Compose demo of the telemetry flow</dd></div>
+      </dl>
+      <p class="project-links"><a href="https://github.com/0x3ef/Vehicle-IoT-Platform">Open the local demo and setup instructions</a></p>
+      <h3>From three protocols to one event stream</h3>
+      <p>Our simulated battery, airbag, and fuel sensors sent events over REST, WebSocket, and gRPC. A Python gateway publishes them as MQTT messages to AWS IoT Core. The topics identify the vehicle, the sensor, and the kind of reading, so consumers can subscribe to the data they need.</p>
+      <p>A Python MQTT subscriber on Amazon EC2 consumes those events and writes them to PostgreSQL on EC2. In the database, separate event tables capture payloads with different shapes while vehicle and sensor identifiers connect them back to the catalog.</p>
+      <figure class="project-figure">
+        <a href="../assets/projects/vehicle-iot-aws.svg">
+          <img src="../assets/projects/vehicle-iot-aws.svg" width="1120" height="612" loading="lazy"
+               alt="Vehicle telemetry flows from simulated sensors through a Python gateway, AWS IoT Core, and an EC2-hosted subscriber to PostgreSQL on EC2. API requests reach the same database through API Gateway and the Chalice REST API running on AWS Lambda.">
+        </a>
+        <figcaption>Original AWS prototype. <a href="https://aws.amazon.com/architecture/icons/">AWS architecture icons</a> mark the cloud services. Open the diagram at full size for the two paths.</figcaption>
+      </figure>
+      <h3>How an API client gets the data back</h3>
+      <p>The query path uses Amazon API Gateway and a REST API written with AWS Chalice on Lambda. That API exposes sensor registration and historical data without needing an API client to subscribe to MQTT. The integration demo follows a single event from the simulator through the broker and database to an HTTP query.</p>
+      <h3>Reproducing the flow locally</h3>
+      <p>The Docker Compose demo runs the same simulated battery, airbag, and fuel inputs on one machine. It replaces AWS IoT Core with Mosquitto. The local subscriber forwards readings to the Chalice API, which writes them to PostgreSQL. In the AWS deployment, the EC2 subscriber writes to PostgreSQL directly.</p>
+      <p>To inspect the integration, follow a known reading from its sensor payload to the MQTT message and then query it through the historical endpoint. The local repository documents how to run the services and inspect the stored events.</p>
+    </article>
+  </main>
+  <footer>
+    <div class="web-buttons">
+    <img src="https://cyber.dabamos.de/88x31/soapcores%20banner.gif" alt="Soapcores" width="88" height="31">
+    <a href="https://kernel.org/"><img src="https://cyber.dabamos.de/88x31/linux_powered.gif" alt="Linux powered" width="88" height="31"></a>
+    <a href="https://neovim.io/"><img src="https://cyber.dabamos.de/88x31/neovim.gif" alt="Neovim" width="88" height="31"></a>
+    <a href="https://landchad.net/"><img src="https://landchad.net/pix/landchad.gif" alt="LandChad.net" width="88" height="31"></a>
+    <a href="https://archlinux.org/"><img src="../assets/gif/arch.png" alt="Arch Linux" width="88" height="31"></a>
+    <a href="https://www.gentoo.org/"><img src="../assets/gif/gentoo.png" alt="Gentoo Linux" width="88" height="31"></a>
+    <a href="https://www.freebsd.org/"><img src="../assets/gif/freebsd.gif" alt="FreeBSD" width="88" height="31"></a>
+    <a href="https://www.gnu.org/"><img src="https://cyber.dabamos.de/88x31/gnu-linux.gif" alt="GNU/Linux" width="88" height="31"></a>
+    <img src="https://cyber.dabamos.de/88x31/mafumafu.gif" alt="Mafumafu" width="88" height="31">
+    </div>
+  </footer>
+</body>
+</html>

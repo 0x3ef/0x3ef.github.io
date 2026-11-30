@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Penguin Species Classification — X3r0</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header>
+    <h1>X3r0</h1>
+    <nav class="navbar" aria-label="Main navigation">
+      <a href="../index.html">Home</a>
+      <span aria-hidden="true">|</span>
+      <a href="../about/index.html">About</a>
+      <span aria-hidden="true">|</span>
+      <a href="../blog/index.html">Blog</a>
+      <span aria-hidden="true">|</span>
+      <a href="../writeups/index.html">Writeups</a>
+      <span aria-hidden="true">|</span>
+      <a href="index.html">Projects</a>
+    </nav>
+  </header>
+  <main id="main" class="projects-page" tabindex="-1">
+    <p class="project-back"><a href="index.html">← All projects</a></p>
+    <article class="project-story" id="ml-penguins">
+      <h2>Penguin Species Classification</h2>
+      <p>I trained a model to distinguish Adelie, Chinstrap, and Gentoo penguins, then used the result to ask a second question: which measurements and collection details drive those predictions?</p>
+      <dl class="project-summary">
+        <div><dt>Contribution or focus</dt><dd>Multiclass classification with global and specimen-level explanations</dd></div>
+        <div><dt>Technologies</dt><dd>Python, XGBoost, SHAP</dd></div>
+        <div><dt>Evidence</dt><dd>67 of 67 held-out specimens classified correctly within the same survey</dd></div>
+      </dl>
+      <p class="project-links"><a href="https://github.com/0x3ef/Machine-Learning/blob/master/notebooks/penguin-species-classification-xgboost-shap.ipynb">Open the executed notebook and reproduction notes</a></p>
+      <h3>From survey data to explanations</h3>
+      <p>I trained a multiclass XGBoost classifier on the Palmer Penguins data. The input includes measurements such as bill and flipper dimensions and collection metadata such as island. I used SHAP to examine average feature contributions across the holdout and then looked at one prediction per species to explain how individual features changed its predicted probability.</p>
+      <h3>An error-free holdout with a narrow scope</h3>
+      <p>The model correctly classified all 67 held-out specimens in this run. Species are unevenly distributed across islands in the source survey, so island is informative within that sampling design. A holdout drawn from the same survey does not establish performance at a new collection site. The contribution plots make that reliance visible.</p>
+    </article>
+  </main>
+  <footer>
+    <div class="web-buttons">
+    <img src="https://cyber.dabamos.de/88x31/soapcores%20banner.gif" alt="Soapcores" width="88" height="31">
+    <a href="https://kernel.org/"><img src="https://cyber.dabamos.de/88x31/linux_powered.gif" alt="Linux powered" width="88" height="31"></a>
+    <a href="https://neovim.io/"><img src="https://cyber.dabamos.de/88x31/neovim.gif" alt="Neovim" width="88" height="31"></a>
+    <a href="https://landchad.net/"><img src="https://landchad.net/pix/landchad.gif" alt="LandChad.net" width="88" height="31"></a>
+    <a href="https://archlinux.org/"><img src="../assets/gif/arch.png" alt="Arch Linux" width="88" height="31"></a>
+    <a href="https://www.gentoo.org/"><img src="../assets/gif/gentoo.png" alt="Gentoo Linux" width="88" height="31"></a>
+    <a href="https://www.freebsd.org/"><img src="../assets/gif/freebsd.gif" alt="FreeBSD" width="88" height="31"></a>
+    <a href="https://www.gnu.org/"><img src="https://cyber.dabamos.de/88x31/gnu-linux.gif" alt="GNU/Linux" width="88" height="31"></a>
+    <img src="https://cyber.dabamos.de/88x31/mafumafu.gif" alt="Mafumafu" width="88" height="31">
+    </div>
+  </footer>
+</body>
+</html>

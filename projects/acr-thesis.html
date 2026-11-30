@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Web Platform for Mammography Image Quality Assessment with ACR Phantoms — X3r0</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header>
+    <h1>X3r0</h1>
+    <nav class="navbar" aria-label="Main navigation">
+      <a href="../index.html">Home</a>
+      <span aria-hidden="true">|</span>
+      <a href="../about/index.html">About</a>
+      <span aria-hidden="true">|</span>
+      <a href="../blog/index.html">Blog</a>
+      <span aria-hidden="true">|</span>
+      <a href="../writeups/index.html">Writeups</a>
+      <span aria-hidden="true">|</span>
+      <a href="index.html">Projects</a>
+    </nav>
+  </header>
+  <main id="main" class="projects-page" tabindex="-1">
+    <p class="project-back"><a href="index.html">← All projects</a></p>
+    <article class="project-story" id="acr-thesis">
+      <h2>Web Platform for Mammography Image Quality Assessment with ACR Phantoms</h2>
+      <p>In digital mammography quality control, an evaluator looks for fibers, speck groups, and masses in an image of a physical test object. For our thesis, we built a web platform that gives evaluators a consistent way to review those images and researchers a way to use the resulting scores.</p>
+      <dl class="project-summary">
+        <div><dt>Contribution or focus</dt><dd>Team thesis · cloud architecture and image review workflow</dd></div>
+        <div><dt>Technologies</dt><dd>AWS Lambda, SQS, S3, DynamoDB, Cognito, Cornerstone3D</dd></div>
+        <div><dt>Evidence</dt><dd>Expert walkthrough of upload, viewer controls, scoring, and research workflow</dd></div>
+      </dl>
+      <p class="project-links"><a href="#aws-architecture">View the AWS architecture</a></p>
+      <h3>Following a DICOM from upload to review</h3>
+      <p>An authorized user requests a short-lived upload URL. The browser sends the DICOM directly to a private S3 bucket, so the API handles authorization and metadata without carrying the image bytes. An S3 event sends the work to SQS. A Lambda worker validates the DICOM, records the metadata, and computes SNR, CNR, and SDNR when the regions of interest meet the requirements.</p>
+      <p>When augmentation is enabled, a separate worker creates synthetic DICOM variants and stores their relationship to the source image. The variants pass through the same processing queue. The processing pipeline distinguishes a source image from a variant so it does not generate variants recursively.</p>
+      <figure class="project-figure" id="aws-architecture">
+        <a href="../assets/projects/acr-phantom-aws.png">
+          <img src="../assets/projects/acr-phantom-aws.png" width="1602" height="1895" loading="lazy"
+               alt="Thesis architecture: React and Cornerstone3D viewer, CloudFront and S3 delivery, Cognito and API Gateway, Lambda workers, DynamoDB, three SQS pipelines with dead-letter queues, and observability">
+        </a>
+        <figcaption>Thesis AWS architecture. Open the diagram at full size. Alarms and SNS email notifications are optional.</figcaption>
+      </figure>
+      <h3>Keeping review and export traceable</h3>
+      <p>Evaluators open the processed image in a Cornerstone3D viewer and submit scores in the context of an image or a study. A revision adds a new record and keeps the previous score available for review. Amazon Cognito provides sign-in with TOTP, while the application distinguishes global administrators, institutional administrators, and evaluators.</p>
+      <p>A global administrator can request a CSV or JSON dataset. A separate worker combines the current evaluations with their image metadata and metrics, writes the files to S3, and updates the job status. Each queue has a dead-letter queue for work that repeatedly fails. This keeps the upload and export request handlers independent of longer-running work.</p>
+      <h3>What we demonstrated</h3>
+      <p>We walked a domain expert through the upload, viewer controls, scoring, and research workflow. The review highlighted a practical interface requirement: evaluators should be able to consult the ACR scoring rules while scoring. The platform evaluates phantom images for quality control and research.</p>
+    </article>
+  </main>
+  <footer>
+    <div class="web-buttons">
+    <img src="https://cyber.dabamos.de/88x31/soapcores%20banner.gif" alt="Soapcores" width="88" height="31">
+    <a href="https://kernel.org/"><img src="https://cyber.dabamos.de/88x31/linux_powered.gif" alt="Linux powered" width="88" height="31"></a>
+    <a href="https://neovim.io/"><img src="https://cyber.dabamos.de/88x31/neovim.gif" alt="Neovim" width="88" height="31"></a>
+    <a href="https://landchad.net/"><img src="https://landchad.net/pix/landchad.gif" alt="LandChad.net" width="88" height="31"></a>
+    <a href="https://archlinux.org/"><img src="../assets/gif/arch.png" alt="Arch Linux" width="88" height="31"></a>
+    <a href="https://www.gentoo.org/"><img src="../assets/gif/gentoo.png" alt="Gentoo Linux" width="88" height="31"></a>
+    <a href="https://www.freebsd.org/"><img src="../assets/gif/freebsd.gif" alt="FreeBSD" width="88" height="31"></a>
+    <a href="https://www.gnu.org/"><img src="https://cyber.dabamos.de/88x31/gnu-linux.gif" alt="GNU/Linux" width="88" height="31"></a>
+    <img src="https://cyber.dabamos.de/88x31/mafumafu.gif" alt="Mafumafu" width="88" height="31">
+    </div>
+  </footer>
+</body>
+</html>

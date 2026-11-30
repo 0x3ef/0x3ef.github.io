@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Decentralized Community Energy Network — X3r0</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header>
+    <h1>X3r0</h1>
+    <nav class="navbar" aria-label="Main navigation">
+      <a href="../index.html">Home</a>
+      <span aria-hidden="true">|</span>
+      <a href="../about/index.html">About</a>
+      <span aria-hidden="true">|</span>
+      <a href="../blog/index.html">Blog</a>
+      <span aria-hidden="true">|</span>
+      <a href="../writeups/index.html">Writeups</a>
+      <span aria-hidden="true">|</span>
+      <a href="index.html">Projects</a>
+    </nav>
+  </header>
+  <main id="main" class="projects-page" tabindex="-1">
+    <p class="project-back"><a href="index.html">← All projects</a></p>
+    <article class="project-story" id="depin">
+      <h2>Decentralized Community Energy Network</h2>
+      <p>Start with a household that reports solar energy injected into the grid. The hard part is turning those readings into evidence that a community can allocate and settle. This prototype follows that process with simulated meters and test funds.</p>
+      <dl class="project-summary">
+        <div><dt>Contribution or focus</dt><dd>Telemetry validation and smart-contract settlement prototype</dd></div>
+        <div><dt>Technologies</dt><dd>FastAPI, MQTT, PostgreSQL, Solidity, Foundry</dd></div>
+        <div><dt>Evidence</dt><dd>Local simulation traces a meter reading through allocation and settlement with test funds</dd></div>
+      </dl>
+      <p class="project-links"><a href="https://github.com/0x3ef/Decentralized-Community-Energy-Network">See the prototype, architecture, and local demo</a></p>
+      <h3>Where the evidence is checked</h3>
+      <p>Authorized device simulators report over MQTT. A FastAPI backend validates eligible generation and consumption intervals, allocates eligible injection to eligible demand, and records evidence in PostgreSQL. A governance step finalizes the oracle batch before verified injection can issue SUN credits. Each SUN represents one kilowatt-hour of eligible verified energy.</p>
+      <p>The metering and node layer is the DePIN part of the design. Solidity contracts handle the demonstration of escrow, delivery, and settlement using test ETH. The backend still handles verification and orchestration, so its trust assumptions are documented alongside the contracts.</p>
+      <h3>How the demo exercises the boundary</h3>
+      <p>The local simulation walks through telemetry, eligibility, allocation, and settlement. The consumer separately retires delivered credits after the funded allocation. This design makes it possible to inspect which steps run off-chain, which steps the contracts enforce, and which steps require operator approval.</p>
+    </article>
+  </main>
+  <footer>
+    <div class="web-buttons">
+    <img src="https://cyber.dabamos.de/88x31/soapcores%20banner.gif" alt="Soapcores" width="88" height="31">
+    <a href="https://kernel.org/"><img src="https://cyber.dabamos.de/88x31/linux_powered.gif" alt="Linux powered" width="88" height="31"></a>
+    <a href="https://neovim.io/"><img src="https://cyber.dabamos.de/88x31/neovim.gif" alt="Neovim" width="88" height="31"></a>
+    <a href="https://landchad.net/"><img src="https://landchad.net/pix/landchad.gif" alt="LandChad.net" width="88" height="31"></a>
+    <a href="https://archlinux.org/"><img src="../assets/gif/arch.png" alt="Arch Linux" width="88" height="31"></a>
+    <a href="https://www.gentoo.org/"><img src="../assets/gif/gentoo.png" alt="Gentoo Linux" width="88" height="31"></a>
+    <a href="https://www.freebsd.org/"><img src="../assets/gif/freebsd.gif" alt="FreeBSD" width="88" height="31"></a>
+    <a href="https://www.gnu.org/"><img src="https://cyber.dabamos.de/88x31/gnu-linux.gif" alt="GNU/Linux" width="88" height="31"></a>
+    <img src="https://cyber.dabamos.de/88x31/mafumafu.gif" alt="Mafumafu" width="88" height="31">
+    </div>
+  </footer>
+</body>
+</html>

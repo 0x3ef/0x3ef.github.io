@@ -1,7 +1,14 @@
-html {
-  background: black;
-  color: #660066;
-  height: 100%;
+:root {
+  color-scheme: dark;
+  background: #000;
+  color: #bb58ca;
+  font-family: "Times New Roman", Times, serif;
+  --link: #c66bd0;
+  --line: #51576d;
+}
+
+* {
+  box-sizing: border-box;
 }
 
 body {
@@ -11,56 +18,217 @@ body {
   margin: 0;
 }
 
-header {
-  text-align: center;
-  border-bottom: 1px solid #51576d;
-  padding-bottom: 15px;
-}
-
-footer {
-  position: fixed;
-  bottom: 0;
-  text-align: center;
-  border-top: 1px solid #51576d;
-  padding: 20px 0;
-  width: 100%;
-}
-
-a {
-  color: #660066;
-  padding-right: 10px;
-  text-decoration: none;
-}
-
-p {
-  border-radius: 5px;
-  font-size: 120%;
-  padding-left: 20%;
-  padding-right: 20%;
-}
-
-h2 {
-  padding-left: 2%;
-}
-
-.navbar {
-  padding: 10px;
-}
-
-.navbar a {
-  margin-left: 10px;
-}
-
 .rectangle {
-  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   height: 170px;
-  background-color: #660066; 
-  display: flex;
-  justify-content: center; 
-  align-items: center; 
+  background: #660066;
 }
 
 .rectangle img {
+  display: block;
   width: 100%;
   height: 100%;
+  min-height: 0;
+}
+
+header {
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+
+.navbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .35rem .85rem;
+  padding: 10px;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: .15em;
+}
+
+.navbar a {
+  text-decoration: none;
+}
+
+.navbar a:hover,
+.navbar a:focus-visible {
+  text-decoration: underline;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  top: .5rem;
+  left: .5rem;
+  padding: .4rem .65rem;
+  transform: translateY(-200%);
+  background: #000;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+main {
+  flex: 1;
+  width: 60%;
+  margin-inline: auto;
+  padding-bottom: 1.5rem;
+  font-size: 1.2rem;
+}
+
+.project-list {
+  padding-left: 1.4em;
+}
+
+.project-list li + li {
+  margin-top: .85em;
+}
+
+.project-list li p {
+  margin: .2em 0 0;
+}
+
+footer {
+  padding: 20px 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.web-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem .8rem;
+}
+
+.web-buttons img {
+  display: block;
+  width: 88px;
+  height: 31px;
+  font-size: .75rem;
+}
+
+@media (max-width: 44rem) {
+  .rectangle {
+    height: clamp(75px, 22vw, 135px);
+  }
+
+  .navbar {
+    column-gap: .45rem;
+  }
+
+  main {
+    width: calc(100% - 2rem);
+    font-size: 1.1rem;
+  }
+}
+
+.projects-page {
+  max-width: 56rem;
+  line-height: 1.5;
+}
+
+.project-index {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1.5rem 2rem;
+  padding-bottom: 1rem;
+}
+
+.project-index h3 {
+  margin: 0 0 .45rem;
+  font-size: 1.08em;
+}
+
+.project-index ul {
+  padding-left: 1.2em;
+  margin: 0;
+}
+
+.project-index li + li {
+  margin-top: .2em;
+}
+
+.project-story {
+  border-top: 1px solid var(--line);
+  padding-block: 1.25rem;
+}
+
+.project-story h2 {
+  margin: 0 0 .65rem;
+  font-size: 1.35em;
+  line-height: 1.2;
+}
+
+.project-story p {
+  color: #d7a9dc;
+  margin: .65rem 0;
+}
+
+.project-figure {
+  margin: 1.1rem 0;
+}
+
+.project-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+}
+
+.project-figure figcaption,
+.project-story .project-note {
+  font-size: .9em;
+}
+
+.project-figure figcaption {
+  margin-top: .35rem;
+}
+
+.project-back {
+  margin-block: 1.25rem;
+}
+
+.project-story h3 {
+  margin: 1.35em 0 .3em;
+  font-size: 1.08em;
+}
+
+.project-summary {
+  display: grid;
+  gap: .55rem;
+  margin: 1rem 0;
+  padding: .85rem 1rem;
+  border: 1px solid var(--line);
+}
+
+.project-summary div {
+  display: grid;
+  grid-template-columns: minmax(9rem, 25%) 1fr;
+  gap: .15rem .75rem;
+}
+
+.project-summary dt {
+  font-weight: bold;
+}
+
+.project-summary dd {
+  color: #d7a9dc;
+  margin: 0;
+}
+
+@media (max-width: 40rem) {
+  .project-summary div {
+    grid-template-columns: 1fr;
+  }
 }

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Opinion Dynamics Simulator — X3r0</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header>
+    <h1>X3r0</h1>
+    <nav class="navbar" aria-label="Main navigation">
+      <a href="../index.html">Home</a>
+      <span aria-hidden="true">|</span>
+      <a href="../about/index.html">About</a>
+      <span aria-hidden="true">|</span>
+      <a href="../blog/index.html">Blog</a>
+      <span aria-hidden="true">|</span>
+      <a href="../writeups/index.html">Writeups</a>
+      <span aria-hidden="true">|</span>
+      <a href="index.html">Projects</a>
+    </nav>
+  </header>
+  <main id="main" class="projects-page" tabindex="-1">
+    <p class="project-back"><a href="index.html">← All projects</a></p>
+    <article class="project-story" id="opinion-dynamics">
+      <h2>Opinion Dynamics Simulator</h2>
+      <p>I wanted to see how a network can show a temporary rise in polarization while individual opinions are already moving closer together. I built a seeded Python simulation so I could inspect both effects in the same run.</p>
+      <dl class="project-summary">
+        <div><dt>Contribution or focus</dt><dd>Reproducible network simulation and analysis of an aggregate metric</dd></div>
+        <div><dt>Technologies</dt><dd>Python, NetworkX, NumPy, Matplotlib</dd></div>
+        <div><dt>Evidence</dt><dd>The rewritten notebook reproduces all 51 states from the original run</dd></div>
+      </dl>
+      <p class="project-links"><a href="https://github.com/0x3ef/opinion-dynamics-simulator">Open the notebook and reproduction instructions</a></p>
+      <h3>Building the experiment</h3>
+      <p>The default run creates 1,000 agents and 4,985 directed links. New nodes connect to earlier agents, with a sampling rule inspired by preferential attachment. Each directed link carries an influence weight. At each round, a random bit mask selects active links, and each agent moves toward its active neighbors according to their weights.</p>
+      <p>I kept the per-agent histories alongside the five-bin polarization score. That made it possible to check where the aggregate metric was telling a different story from the underlying values.</p>
+      <figure class="project-figure">
+        <a href="../assets/projects/opinion-polarization.png">
+          <img src="../assets/projects/opinion-polarization.png" width="1035" height="460" loading="lazy"
+               alt="The polarization score peaks at round four, falls sharply, and stays at zero from round 23 through round 50">
+        </a>
+        <figcaption>The default simulation. Polarization first reaches zero at round 23.</figcaption>
+      </figure>
+      <h3>What the curve actually shows</h3>
+      <p>The score peaked at round four, about 16.5% above its starting value. A large middle group was forming while hundreds of agents still occupied adjacent bins. The score weights group sizes nonlinearly, so the growing central group could raise the score even while the extremes came closer.</p>
+      <p>At round 23 all 1,000 opinions were in the same bin, so the score reached zero. The values continued to converge within that bin. I checked the rewritten notebook against the original for all 51 recorded states, including the initial state.</p>
+    </article>
+  </main>
+  <footer>
+    <div class="web-buttons">
+    <img src="https://cyber.dabamos.de/88x31/soapcores%20banner.gif" alt="Soapcores" width="88" height="31">
+    <a href="https://kernel.org/"><img src="https://cyber.dabamos.de/88x31/linux_powered.gif" alt="Linux powered" width="88" height="31"></a>
+    <a href="https://neovim.io/"><img src="https://cyber.dabamos.de/88x31/neovim.gif" alt="Neovim" width="88" height="31"></a>
+    <a href="https://landchad.net/"><img src="https://landchad.net/pix/landchad.gif" alt="LandChad.net" width="88" height="31"></a>
+    <a href="https://archlinux.org/"><img src="../assets/gif/arch.png" alt="Arch Linux" width="88" height="31"></a>
+    <a href="https://www.gentoo.org/"><img src="../assets/gif/gentoo.png" alt="Gentoo Linux" width="88" height="31"></a>
+    <a href="https://www.freebsd.org/"><img src="../assets/gif/freebsd.gif" alt="FreeBSD" width="88" height="31"></a>
+    <a href="https://www.gnu.org/"><img src="https://cyber.dabamos.de/88x31/gnu-linux.gif" alt="GNU/Linux" width="88" height="31"></a>
+    <img src="https://cyber.dabamos.de/88x31/mafumafu.gif" alt="Mafumafu" width="88" height="31">
+    </div>
+  </footer>
+</body>
+</html>

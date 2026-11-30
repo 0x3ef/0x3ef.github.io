@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Banknote Authentication — X3r0</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header>
+    <h1>X3r0</h1>
+    <nav class="navbar" aria-label="Main navigation">
+      <a href="../index.html">Home</a>
+      <span aria-hidden="true">|</span>
+      <a href="../about/index.html">About</a>
+      <span aria-hidden="true">|</span>
+      <a href="../blog/index.html">Blog</a>
+      <span aria-hidden="true">|</span>
+      <a href="../writeups/index.html">Writeups</a>
+      <span aria-hidden="true">|</span>
+      <a href="index.html">Projects</a>
+    </nav>
+  </header>
+  <main id="main" class="projects-page" tabindex="-1">
+    <p class="project-back"><a href="index.html">← All projects</a></p>
+    <article class="project-story" id="ml-banknotes">
+      <h2>Banknote Authentication</h2>
+      <p>I compared two linear classifiers from scratch to see how their learning rules and input features affect a banknote authentication task. I used wavelet-derived features from the UCI dataset.</p>
+      <dl class="project-summary">
+        <div><dt>Contribution or focus</dt><dd>Perceptron and Adaline implemented from scratch</dd></div>
+        <div><dt>Technologies</dt><dd>Python, NumPy, wavelet features</dd></div>
+        <div><dt>Evidence</dt><dd>97.5% holdout accuracy for the three-feature Perceptron</dd></div>
+      </dl>
+      <p class="project-links"><a href="https://github.com/0x3ef/Machine-Learning/blob/master/notebooks/banknote-authentication-perceptron-adaline.ipynb">Open the executed notebook and reproduction notes</a></p>
+      <h3>Two learners and a shared holdout</h3>
+      <p>The Perceptron updates its weights on misclassified examples. Adaline uses batch gradient descent to reduce squared error on its linear activation. I saved the weights after each epoch so I could compare decision boundaries and training trajectories. Each comparison used the same held-out rows, with scaling fitted on the balanced training subset.</p>
+      <p>The notebook compares the two models using both two and three input features. The two-feature runs make the boundary easier to inspect. The three-feature runs test whether the added measurement improves the predictions.</p>
+      <h3>Reading accuracy alongside ranking</h3>
+      <p>The Perceptron improved from 88.9% to 97.5% holdout accuracy when I added the third feature. Adaline reached 96.5% accuracy with three features and had the higher ROC AUC in that comparison, about 0.9996 versus 0.9989. The difference shows what changes when you evaluate a classifier at one decision threshold versus evaluating how it ranks the examples.</p>
+    </article>
+  </main>
+  <footer>
+    <div class="web-buttons">
+    <img src="https://cyber.dabamos.de/88x31/soapcores%20banner.gif" alt="Soapcores" width="88" height="31">
+    <a href="https://kernel.org/"><img src="https://cyber.dabamos.de/88x31/linux_powered.gif" alt="Linux powered" width="88" height="31"></a>
+    <a href="https://neovim.io/"><img src="https://cyber.dabamos.de/88x31/neovim.gif" alt="Neovim" width="88" height="31"></a>
+    <a href="https://landchad.net/"><img src="https://landchad.net/pix/landchad.gif" alt="LandChad.net" width="88" height="31"></a>
+    <a href="https://archlinux.org/"><img src="../assets/gif/arch.png" alt="Arch Linux" width="88" height="31"></a>
+    <a href="https://www.gentoo.org/"><img src="../assets/gif/gentoo.png" alt="Gentoo Linux" width="88" height="31"></a>
+    <a href="https://www.freebsd.org/"><img src="../assets/gif/freebsd.gif" alt="FreeBSD" width="88" height="31"></a>
+    <a href="https://www.gnu.org/"><img src="https://cyber.dabamos.de/88x31/gnu-linux.gif" alt="GNU/Linux" width="88" height="31"></a>
+    <img src="https://cyber.dabamos.de/88x31/mafumafu.gif" alt="Mafumafu" width="88" height="31">
+    </div>
+  </footer>
+</body>
+</html>

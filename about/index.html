@@ -1,43 +1,52 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
-    <title>X3r0 Website</title>
-    <link rel="stylesheet" href="../assets/css/style.css">
-  </head>
-  <body>
-   <div class=rectangle>
-        <img src="./../assets/img/gt1.jpg">
-        <img src="./../assets/img/gt2.jpg">
-        <img src="./../assets/img/gt3.jpg">
-        <img src="./../assets/img/gt4.jpg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>About — X3r0</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="rectangle" aria-hidden="true">
+    <img src="../assets/img/gt1.jpg" alt="">
+    <img src="../assets/img/gt2.jpg" alt="">
+    <img src="../assets/img/gt3.jpg" alt="">
+    <img src="../assets/img/gt4.jpg" alt="">
+  </div>
+  <header>
+    <h1>X3r0</h1>
+    <nav class="navbar" aria-label="Main navigation">
+      <a href="../index.html">Home</a>
+      <span aria-hidden="true">|</span>
+      <a href="../about/index.html" aria-current="page">About</a>
+      <span aria-hidden="true">|</span>
+      <a href="../blog/index.html">Blog</a>
+      <span aria-hidden="true">|</span>
+      <a href="../writeups/index.html">Writeups</a>
+      <span aria-hidden="true">|</span>
+      <a href="../projects/index.html">Projects</a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <h2>About</h2>
+    <p>I like working with Linux and trying ideas out in code. My projects cover numerical simulation in C++, computer vision in Python, and backends that move data between sensors and APIs.</p>
+    <p>I also like art and the small, handmade websites of the early web.</p>
+    <p><a href="https://github.com/0x3ef">Find me on GitHub</a></p>
+  </main>
+  <footer>
+    <div class="web-buttons">
+    <img src="https://cyber.dabamos.de/88x31/soapcores%20banner.gif" alt="Soapcores" width="88" height="31">
+    <a href="https://kernel.org/"><img src="https://cyber.dabamos.de/88x31/linux_powered.gif" alt="Linux powered" width="88" height="31"></a>
+    <a href="https://neovim.io/"><img src="https://cyber.dabamos.de/88x31/neovim.gif" alt="Neovim" width="88" height="31"></a>
+    <a href="https://landchad.net/"><img src="https://landchad.net/pix/landchad.gif" alt="LandChad.net" width="88" height="31"></a>
+    <a href="https://archlinux.org/"><img src="../assets/gif/arch.png" alt="Arch Linux" width="88" height="31"></a>
+    <a href="https://www.gentoo.org/"><img src="../assets/gif/gentoo.png" alt="Gentoo Linux" width="88" height="31"></a>
+    <a href="https://www.freebsd.org/"><img src="../assets/gif/freebsd.gif" alt="FreeBSD" width="88" height="31"></a>
+    <a href="https://www.gnu.org/"><img src="https://cyber.dabamos.de/88x31/gnu-linux.gif" alt="GNU/Linux" width="88" height="31"></a>
+    <img src="https://cyber.dabamos.de/88x31/mafumafu.gif" alt="Mafumafu" width="88" height="31">
     </div>
-    <header>
-      <h1>X3r0</h1>
-      <nav class="navbar">
-        <span><a href="../index.html">Home</a> </span>
-        <span>|</span>
-        <span><a href="index.html">About</a> </span>
-        <span>|</span>
-        <span><a href="../blog/index.html">Blog</a></span>
-        <span>|</span>
-        <span><a href="../writeups/index.html">Writeups</a> </span>  
-      </nav>
-    </header>
-    <footer>
-      <div id="banners">
-        <a><img src="https://cyber.dabamos.de/88x31/soapcores%20banner.gif"></a>
-        <a rel="noreferrer" href="https://kernel.org" target="_blank"><img src="https://cyber.dabamos.de/88x31/linux_powered.gif" alt="linux kernel" title="Best kernel in the world"></a>
-        <a rel="noreferrer" href="https://neovim.io" target="_blank"><img src="https://cyber.dabamos.de/88x31/neovim.gif" alt="Neovim" title="Written in neovim"></a>
-        <a rel="noreferrer" href="https://landchad.net" target="_blank"><img src="https://landchad.net/pix/landchad.gif" alt="LandChad" title="Get A Website!"></a>
-        <a rel="noreferrer" href="https://archlinux.org/" target="_blank"><img src="../assets/gif/arch.png" alt="Arch" title="Arch"></a>
-        <a rel="noreferrer" href="https://www.gentoo.org/" target="_blank"><img src="../assets/gif/gentoo.png" alt="Gentoo" title="Gentoo" height="31" width="88"></a>
-        <a rel="noreferrer" href="http://www.freebsd.org/" target="_blank"><img src="../assets/gif/freebsd.gif" alt="FreeBSD - The Power to Serve" height="31" width="88"></a>
-        <a rel="noreferrer" href="https://www.gnu.org/" target="_blank"><img src="https://cyber.dabamos.de/88x31/gnu-linux.gif" alt="GNU/Linux" title="Made on GNU/Linux"></a>
-        <a><img src="https://cyber.dabamos.de/88x31/mafumafu.gif"></a>
-      </div>
-    </footer>
-  </body>
+  </footer>
+</body>
 </html>

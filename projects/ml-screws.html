@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Screw Surface Defect Classification — X3r0</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header>
+    <h1>X3r0</h1>
+    <nav class="navbar" aria-label="Main navigation">
+      <a href="../index.html">Home</a>
+      <span aria-hidden="true">|</span>
+      <a href="../about/index.html">About</a>
+      <span aria-hidden="true">|</span>
+      <a href="../blog/index.html">Blog</a>
+      <span aria-hidden="true">|</span>
+      <a href="../writeups/index.html">Writeups</a>
+      <span aria-hidden="true">|</span>
+      <a href="index.html">Projects</a>
+    </nav>
+  </header>
+  <main id="main" class="projects-page" tabindex="-1">
+    <p class="project-back"><a href="index.html">← All projects</a></p>
+    <article class="project-story" id="ml-screws">
+      <h2>Screw Surface Defect Classification</h2>
+      <p>I tested whether a compact image descriptor could distinguish an intact screw from scratches on the head or neck. The published experiment uses a stratified split of labeled MVTec AD images.</p>
+      <dl class="project-summary">
+        <div><dt>Contribution or focus</dt><dd>Handcrafted image features evaluated against a baseline</dd></div>
+        <div><dt>Technologies</dt><dd>Python, OpenCV, GLCM, Fourier analysis, MLP</dd></div>
+        <div><dt>Evidence</dt><dd>45.8% accuracy versus 75.0% for the majority-class baseline on 24 images</dd></div>
+      </dl>
+      <p class="project-links"><a href="https://github.com/0x3ef/Machine-Learning/blob/master/notebooks/screw-surface-defect-classification-mlp.ipynb">Open the executed notebook and reproduction notes</a></p>
+      <h3>Combining texture, edges, and frequency</h3>
+      <p>Otsu thresholding isolates the foreground. The descriptor combines gray-level co-occurrence statistics, measures from Canny and Sobel edges, and the radial centroid of the Fourier power spectrum. I tuned an MLP on training data using macro F1 so both scratch classes mattered in model selection.</p>
+      <h3>What the failed baseline comparison tells me</h3>
+      <p>The tuned model reached 45.8% accuracy and 0.292 macro F1 on 24 held-out images. The majority-class baseline reached 75.0% accuracy. The model missed all three head scratches and found one of three neck scratches.</p>
+      <p>The holdout is small, the classes are imbalanced, and several fits reported convergence warnings. I kept the per-class results and a probability slice in the notebook because the baseline comparison is more informative than the tuned score alone.</p>
+    </article>
+  </main>
+  <footer>
+    <div class="web-buttons">
+    <img src="https://cyber.dabamos.de/88x31/soapcores%20banner.gif" alt="Soapcores" width="88" height="31">
+    <a href="https://kernel.org/"><img src="https://cyber.dabamos.de/88x31/linux_powered.gif" alt="Linux powered" width="88" height="31"></a>
+    <a href="https://neovim.io/"><img src="https://cyber.dabamos.de/88x31/neovim.gif" alt="Neovim" width="88" height="31"></a>
+    <a href="https://landchad.net/"><img src="https://landchad.net/pix/landchad.gif" alt="LandChad.net" width="88" height="31"></a>
+    <a href="https://archlinux.org/"><img src="../assets/gif/arch.png" alt="Arch Linux" width="88" height="31"></a>
+    <a href="https://www.gentoo.org/"><img src="../assets/gif/gentoo.png" alt="Gentoo Linux" width="88" height="31"></a>
+    <a href="https://www.freebsd.org/"><img src="../assets/gif/freebsd.gif" alt="FreeBSD" width="88" height="31"></a>
+    <a href="https://www.gnu.org/"><img src="https://cyber.dabamos.de/88x31/gnu-linux.gif" alt="GNU/Linux" width="88" height="31"></a>
+    <img src="https://cyber.dabamos.de/88x31/mafumafu.gif" alt="Mafumafu" width="88" height="31">
+    </div>
+  </footer>
+</body>
+</html>
