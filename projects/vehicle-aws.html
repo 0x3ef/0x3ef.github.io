@@ -31,19 +31,12 @@
       <dl class="project-summary">
         <div><dt>Contribution or focus</dt><dd>Team project · coordination and integration across telemetry and HTTP interfaces</dd></div>
         <div><dt>Technologies</dt><dd>AWS IoT Core, Amazon EC2, AWS Chalice, Lambda, PostgreSQL</dd></div>
-        <div><dt>Evidence</dt><dd>AWS architecture and a Docker Compose demo of the telemetry flow</dd></div>
+        <div><dt>Evidence</dt><dd>AWS deployment walkthrough and a reproducible Docker Compose demo</dd></div>
       </dl>
       <p class="project-links"><a href="https://github.com/0x3ef/Vehicle-IoT-Platform">Open the local demo and setup instructions</a></p>
       <h3>From three protocols to one event stream</h3>
       <p>Our simulated battery, airbag, and fuel sensors sent events over REST, WebSocket, and gRPC. A Python gateway publishes them as MQTT messages to AWS IoT Core. The topics identify the vehicle, the sensor, and the kind of reading, so consumers can subscribe to the data they need.</p>
       <p>A Python MQTT subscriber on Amazon EC2 consumes those events and writes them to PostgreSQL on EC2. In the database, separate event tables capture payloads with different shapes while vehicle and sensor identifiers connect them back to the catalog.</p>
-      <figure class="project-figure">
-        <a href="../assets/projects/vehicle-iot-aws.svg">
-          <img src="../assets/projects/vehicle-iot-aws.svg" width="1120" height="612" loading="lazy"
-               alt="Vehicle telemetry flows from simulated sensors through a Python gateway, AWS IoT Core, and an EC2-hosted subscriber to PostgreSQL on EC2. API requests reach the same database through API Gateway and the Chalice REST API running on AWS Lambda.">
-        </a>
-        <figcaption>Original AWS prototype. <a href="https://aws.amazon.com/architecture/icons/">AWS architecture icons</a> mark the cloud services. Open the diagram at full size for the two paths.</figcaption>
-      </figure>
       <h3>How an API client gets the data back</h3>
       <p>The query path uses Amazon API Gateway and a REST API written with AWS Chalice on Lambda. That API exposes sensor registration and historical data without needing an API client to subscribe to MQTT. The integration demo follows a single event from the simulator through the broker and database to an HTTP query.</p>
       <h3>Reproducing the flow locally</h3>
@@ -51,18 +44,14 @@
       <p>To inspect the integration, follow a known reading from its sensor payload to the MQTT message and then query it through the historical endpoint. The local repository documents how to run the services and inspect the stored events.</p>
     </article>
   </main>
-  <footer>
-    <div class="web-buttons">
-    <img src="https://cyber.dabamos.de/88x31/soapcores%20banner.gif" alt="Soapcores" width="88" height="31">
-    <a href="https://kernel.org/"><img src="https://cyber.dabamos.de/88x31/linux_powered.gif" alt="Linux powered" width="88" height="31"></a>
-    <a href="https://neovim.io/"><img src="https://cyber.dabamos.de/88x31/neovim.gif" alt="Neovim" width="88" height="31"></a>
-    <a href="https://landchad.net/"><img src="https://landchad.net/pix/landchad.gif" alt="LandChad.net" width="88" height="31"></a>
-    <a href="https://archlinux.org/"><img src="../assets/gif/arch.png" alt="Arch Linux" width="88" height="31"></a>
-    <a href="https://www.gentoo.org/"><img src="../assets/gif/gentoo.png" alt="Gentoo Linux" width="88" height="31"></a>
-    <a href="https://www.freebsd.org/"><img src="../assets/gif/freebsd.gif" alt="FreeBSD" width="88" height="31"></a>
-    <a href="https://www.gnu.org/"><img src="https://cyber.dabamos.de/88x31/gnu-linux.gif" alt="GNU/Linux" width="88" height="31"></a>
-    <img src="https://cyber.dabamos.de/88x31/mafumafu.gif" alt="Mafumafu" width="88" height="31">
-    </div>
+  <footer class="site-footer">
+    <nav aria-label="Web links">
+      <a href="https://github.com/0x3ef">GitHub</a>
+      <a href="https://www.gentoo.org/">Gentoo</a>
+      <a href="https://archlinux.org/">Arch Linux</a>
+      <a href="https://neovim.io/">Neovim</a>
+      <a href="https://www.freebsd.org/">FreeBSD</a>
+    </nav>
   </footer>
 </body>
 </html>

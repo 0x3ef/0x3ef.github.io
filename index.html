@@ -9,12 +9,6 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="rectangle" aria-hidden="true">
-    <img src="assets/img/gt1.jpg" alt="">
-    <img src="assets/img/gt2.jpg" alt="">
-    <img src="assets/img/gt3.jpg" alt="">
-    <img src="assets/img/gt4.jpg" alt="">
-  </div>
   <header>
     <h1>X3r0</h1>
     <nav class="navbar" aria-label="Main navigation">
@@ -29,21 +23,42 @@
       <a href="projects/index.html">Projects</a>
     </nav>
   </header>
-  <main id="main" tabindex="-1">
-    <p>Hello, I am X3r0, a 19-year-old computer science student. I am a Linux enthusiast, and I love Linux and art. Currently, I am learning about algorithms and pentesting.</p>
+  <main id="main" class="portfolio-home" tabindex="-1">
+    <section class="home-intro" aria-labelledby="portfolio-title">
+      <h2 id="portfolio-title">Cloud, IoT &amp; Applied Machine Learning</h2>
+      <p>Hello, I am X3r0, a 19-year-old computer science student. I am a Linux enthusiast, and I love Linux and art. Currently, I am learning about algorithms and pentesting.</p>
+      <a class="portfolio-button" href="projects/index.html">Explore all projects</a>
+    </section>
+
+    <section class="featured-work" aria-labelledby="featured-title">
+      <h2 id="featured-title">Selected Projects</h2>
+      <div class="featured-grid">
+        <article class="featured-project">
+          <p class="project-area">Cloud Architecture</p>
+          <h3><a href="projects/acr-thesis.html">Mammography Image Quality with ACR Phantoms</a></h3>
+          <p>An AWS serverless platform for reviewing DICOM phantom images and exporting research datasets.</p>
+        </article>
+        <article class="featured-project">
+          <p class="project-area">Cloud Architecture</p>
+          <h3><a href="projects/vehicle-aws.html">Vehicle Telemetry on AWS</a></h3>
+          <p>A telemetry pipeline using AWS IoT Core, an EC2 subscriber, PostgreSQL, and a Chalice REST API.</p>
+        </article>
+        <article class="featured-project">
+          <p class="project-area">Applied Machine Learning</p>
+          <h3><a href="projects/ml-rice.html">Rice Grain Variety Classification</a></h3>
+          <p>Nine classifiers compared on image features, with a confidence threshold for uncertain predictions.</p>
+        </article>
+      </div>
+    </section>
   </main>
-  <footer>
-    <div class="web-buttons">
-    <img src="https://cyber.dabamos.de/88x31/soapcores%20banner.gif" alt="Soapcores" width="88" height="31">
-    <a href="https://kernel.org/"><img src="https://cyber.dabamos.de/88x31/linux_powered.gif" alt="Linux powered" width="88" height="31"></a>
-    <a href="https://neovim.io/"><img src="https://cyber.dabamos.de/88x31/neovim.gif" alt="Neovim" width="88" height="31"></a>
-    <a href="https://landchad.net/"><img src="https://landchad.net/pix/landchad.gif" alt="LandChad.net" width="88" height="31"></a>
-    <a href="https://archlinux.org/"><img src="assets/gif/arch.png" alt="Arch Linux" width="88" height="31"></a>
-    <a href="https://www.gentoo.org/"><img src="assets/gif/gentoo.png" alt="Gentoo Linux" width="88" height="31"></a>
-    <a href="https://www.freebsd.org/"><img src="assets/gif/freebsd.gif" alt="FreeBSD" width="88" height="31"></a>
-    <a href="https://www.gnu.org/"><img src="https://cyber.dabamos.de/88x31/gnu-linux.gif" alt="GNU/Linux" width="88" height="31"></a>
-    <img src="https://cyber.dabamos.de/88x31/mafumafu.gif" alt="Mafumafu" width="88" height="31">
-    </div>
+  <footer class="site-footer">
+    <nav aria-label="Web links">
+      <a href="https://github.com/0x3ef">GitHub</a>
+      <a href="https://www.gentoo.org/">Gentoo</a>
+      <a href="https://archlinux.org/">Arch Linux</a>
+      <a href="https://neovim.io/">Neovim</a>
+      <a href="https://www.freebsd.org/">FreeBSD</a>
+    </nav>
   </footer>
 </body>
 </html>

@@ -36,30 +36,19 @@
       <p class="project-links"><a href="https://github.com/0x3ef/Machine-Learning/blob/master/notebooks/rice-grain-variety-classification-pca.ipynb">Open the executed notebook and reproduction notes</a></p>
       <h3>Turning pixels into features</h3>
       <p>I used Gaussian smoothing, Otsu thresholding, and OpenCV contours to isolate the grain. I combined shape, Hu moments, edge and texture measurements, and RGB and HSV summaries. The published run filters identical files before splitting and compares nine classifiers on the same holdout, with and without 15 principal components.</p>
-      <figure class="project-figure">
-        <a href="../assets/projects/rice-model-comparison.png">
-          <img src="../assets/projects/rice-model-comparison.png" width="911" height="511" loading="lazy"
-               alt="Held-out macro F1 scores for nine rice classifiers with and without PCA">
-        </a>
-        <figcaption>Rice variety classification. The chart compares held-out macro F1 for each model.</figcaption>
-      </figure>
       <h3>Accuracy when a model can abstain</h3>
       <p>Five-fold stratified cross-validation tunes the regularization on the training split. On the 500-image test set, the tuned logistic regression reached 98.8% accuracy before abstention. At the preselected confidence threshold of 0.80 it classified 485 images, yielding 97.0% coverage and 99.8% accuracy among the accepted predictions.</p>
       <p>That distinction matters for deployment decisions. A stricter classifier can make fewer mistakes on the cases it accepts while sending some images for review. The notebook reports both quantities.</p>
     </article>
   </main>
-  <footer>
-    <div class="web-buttons">
-    <img src="https://cyber.dabamos.de/88x31/soapcores%20banner.gif" alt="Soapcores" width="88" height="31">
-    <a href="https://kernel.org/"><img src="https://cyber.dabamos.de/88x31/linux_powered.gif" alt="Linux powered" width="88" height="31"></a>
-    <a href="https://neovim.io/"><img src="https://cyber.dabamos.de/88x31/neovim.gif" alt="Neovim" width="88" height="31"></a>
-    <a href="https://landchad.net/"><img src="https://landchad.net/pix/landchad.gif" alt="LandChad.net" width="88" height="31"></a>
-    <a href="https://archlinux.org/"><img src="../assets/gif/arch.png" alt="Arch Linux" width="88" height="31"></a>
-    <a href="https://www.gentoo.org/"><img src="../assets/gif/gentoo.png" alt="Gentoo Linux" width="88" height="31"></a>
-    <a href="https://www.freebsd.org/"><img src="../assets/gif/freebsd.gif" alt="FreeBSD" width="88" height="31"></a>
-    <a href="https://www.gnu.org/"><img src="https://cyber.dabamos.de/88x31/gnu-linux.gif" alt="GNU/Linux" width="88" height="31"></a>
-    <img src="https://cyber.dabamos.de/88x31/mafumafu.gif" alt="Mafumafu" width="88" height="31">
-    </div>
+  <footer class="site-footer">
+    <nav aria-label="Web links">
+      <a href="https://github.com/0x3ef">GitHub</a>
+      <a href="https://www.gentoo.org/">Gentoo</a>
+      <a href="https://archlinux.org/">Arch Linux</a>
+      <a href="https://neovim.io/">Neovim</a>
+      <a href="https://www.freebsd.org/">FreeBSD</a>
+    </nav>
   </footer>
 </body>
 </html>

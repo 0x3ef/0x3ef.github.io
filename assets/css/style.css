@@ -18,20 +18,6 @@ body {
   margin: 0;
 }
 
-.rectangle {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  height: 170px;
-  background: #660066;
-}
-
-.rectangle img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-}
-
 header {
   padding-bottom: 15px;
   border-bottom: 1px solid var(--line);
@@ -103,26 +89,7 @@ footer {
   border-top: 1px solid var(--line);
 }
 
-.web-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: .45rem .8rem;
-}
-
-.web-buttons img {
-  display: block;
-  width: 88px;
-  height: 31px;
-  font-size: .75rem;
-}
-
 @media (max-width: 44rem) {
-  .rectangle {
-    height: clamp(75px, 22vw, 135px);
-  }
-
   .navbar {
     column-gap: .45rem;
   }
@@ -175,24 +142,8 @@ footer {
   margin: .65rem 0;
 }
 
-.project-figure {
-  margin: 1.1rem 0;
-}
-
-.project-figure img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 1px solid var(--line);
-}
-
-.project-figure figcaption,
 .project-story .project-note {
   font-size: .9em;
-}
-
-.project-figure figcaption {
-  margin-top: .35rem;
 }
 
 .project-back {
@@ -229,6 +180,85 @@ footer {
 
 @media (max-width: 40rem) {
   .project-summary div {
+    grid-template-columns: 1fr;
+  }
+}
+
+.portfolio-home {
+  width: calc(100% - 2rem);
+  max-width: 64rem;
+}
+
+.home-intro {
+  padding: 3rem 0 2.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.home-intro h2 {
+  margin: 0;
+  font-size: 3rem;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.15;
+}
+
+.home-intro p {
+  max-width: 54ch;
+  color: #d7a9dc;
+  line-height: 1.55;
+}
+
+.portfolio-button {
+  display: inline-block;
+  padding: .4rem .75rem;
+  border: 1px solid var(--link);
+  text-decoration: none;
+}
+
+.portfolio-button:hover {
+  background: #251029;
+  text-decoration: underline;
+}
+
+.featured-work {
+  padding-block: 1.2rem 1.5rem;
+}
+
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.featured-project {
+  padding: 1rem;
+  border: 1px solid var(--line);
+  background: #110b13;
+}
+
+.featured-project h3,
+.featured-project p {
+  margin: 0 0 .55rem;
+}
+
+.featured-project p:last-child {
+  margin-bottom: 0;
+  color: #d7a9dc;
+  line-height: 1.45;
+}
+
+.project-area {
+  font-size: .88em;
+}
+
+.site-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .45rem 1rem;
+}
+
+@media (max-width: 46rem) {
+  .featured-grid {
     grid-template-columns: 1fr;
   }
 }
